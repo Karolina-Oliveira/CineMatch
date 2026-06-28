@@ -1,0 +1,26 @@
+"""Usuario repository - data access operations."""
+
+from sqlalchemy.orm import Session
+from models.usuario import Usuario
+
+
+class UsuarioRepository:
+    """Repository for Usuario CRUD operations."""
+
+    def __init__(self, db: Session):
+        self.db = db
+
+    def create(self, usuario: Usuario) -> Usuario:
+        self.db.add(usuario)
+        self.db.commit()
+        self.db.refresh(usuario)
+        return usuario
+
+    def get_by_id(self, usuario_id: int) -> Usuario | None:
+        return self.db.query(Usuario).filter(Usuario.id == usuario_id).first()
+
+    def get_all(self) -> list[Usuario]:
+        return self.db.query(Usuario).all()
+
+    def get_by_email(self, email: str) -> Usuario | None:
+        return self.db.query(Usuario).filter(Usuario.email == email).first()

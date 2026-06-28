@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2><i class="bi bi-bar-chart"></i> Estatísticas</h2>
+        <p class="text-muted">Visão geral do sistema CineMatch.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-2">
+        <div class="card stat-card-big text-center">
+            <div class="card-body">
+                <i class="bi bi-film" style="font-size: 2rem;"></i>
+                <h3 class="mt-2">{{ stats.total_midias or 0 }}</h3>
+                <p class="text-muted mb-0">Total de Mídias</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card stat-card-big text-center">
+            <div class="card-body">
+                <i class="bi bi-camera-reels" style="font-size: 2rem;"></i>
+                <h3 class="mt-2">{{ stats.total_filmes or 0 }}</h3>
+                <p class="text-muted mb-0">Filmes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card stat-card-big text-center">
+            <div class="card-body">
+                <i class="bi bi-tv" style="font-size: 2rem;"></i>
+                <h3 class="mt-2">{{ stats.total_series or 0 }}</h3>
+                <p class="text-muted mb-0">Séries</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card stat-card-big text-center">
+            <div class="card-body">
+                <i class="bi bi-collection" style="font-size: 2rem;"></i>
+                <h3 class="mt-2">{{ stats.total_listas or 0 }}</h3>
+                <p class="text-muted mb-0">Listas</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card stat-card-big text-center">
+            <div class="card-body">
+                <i class="bi bi-chat-dots" style="font-size: 2rem;"></i>
+                <h3 class="mt-2">{{ stats.total_avaliacoes or 0 }}</h3>
+                <p class="text-muted mb-0">Avaliações</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card stat-card-big text-center">
+            <div class="card-body">
+                <i class="bi bi-star-fill text-warning" style="font-size: 2rem;"></i>
+                <h3 class="mt-2">{{ stats.media_geral or '0.0' }}</h3>
+                <p class="text-muted mb-0">Nota Média</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h3><i class="bi bi-trophy"></i> Ranking de Mídias</h3>
+        {% if ranking %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="navbar-cinematch text-white">
+                    <tr>
+                        <th>#</th>
+                        <th>Título</th>
+                        <th>Tipo</th>
+                        <th>Gênero</th>
+                        <th>Ano</th>
+                        <th class="text-center">Nota Média</th>
+                        <th class="text-center">Avaliações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in ranking %}
+                    <tr>
+                        <td><strong>{{ loop.index }}</strong></td>
+                        <td>
+                            <a href="{{ url_for('detalhes', midia_id=item.midia.id) }}" class="text-decoration-none">
+                                {{ item.midia.titulo }}
+                            </a>
+                        </td>
+                        <td>
+                            <span class="badge {% if item.midia.tipo == 'FILME' %}bg-primary{% else %}bg-info{% endif %}">
+                                {{ item.midia.tipo }}
+                            </span>
+                        </td>
+                        <td>{{ item.midia.genero }}</td>
+                        <td>{{ item.midia.ano }}</td>
+                        <td class="text-center">
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                            </span>
+                            <strong>{{ item.media_avaliacoes }}</strong>
+                        </td>
+                        <td class="text-center">{{ item.total_avaliacoes }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-muted">Nenhuma avaliação registrada ainda.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
